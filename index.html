@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142a25">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="137 recuerdos y una sola persona favorita. Para ti, Gabi.">
+  <title>Siempre tú, Gabi ♡</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23142a25'/%3E%3Ctext x='32' y='46' font-size='48' text-anchor='middle' fill='%23dfbc89'%3E♡%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="photos.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Siempre tú, Gabi, inicio">g<span>♡</span></a>
+    <span class="top-note">UN PEQUEÑO UNIVERSO NUESTRO</span>
+    <button class="music-button" id="musicButton" aria-label="Abrir reproductor de música"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="musicLabel">Nuestra canción</span></button>
+  </header>
+
+  <main>
+    <section class="intro" id="intro" aria-labelledby="introTitle">
+      <div class="intro-copy">
+        <p class="eyebrow"><span></span> ESTA HISTORIA ES PARA TI</p>
+        <h1 id="introTitle">De todos mis lugares,<br>mi favorito<br>eres <em>tú, Gabi.</em></h1>
+        <p class="intro-description">Hay momentos que quisiera guardar para siempre.<br>Y en mis favoritos, siempre apareces tú.</p>
+        <button class="primary" id="startButton">Volver a vivirnos <span aria-hidden="true">↗</span></button>
+        <p class="intro-footnote"><span class="tiny-heart">♡</span> 137 recuerdos. Una sola persona favorita.</p>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="orbit"></div><span class="art-star star-one">✳</span><span class="art-star star-two">✧</span>
+        <div class="paper paper-back"></div>
+        <figure class="paper cover-paper"><img id="coverImage" src="imgs/20260123_141222.jpg" alt="" fetchpriority="high"><figcaption>contigo, todo es más bonito <span>♡</span></figcaption></figure>
+        <span class="handwritten">mi coincidencia favorita</span>
+        <div class="stamp"><span>NUESTROS</span><strong>137</strong><span>RECUERDOS</span></div>
+      </div>
+      <span class="intro-bottom">HECHO CON AMOR, SOLO PARA GABI</span>
+    </section>
+
+    <section class="gallery" id="gallery" aria-label="Nuestros recuerdos" hidden>
+      <div class="story-copy">
+        <p class="eyebrow" id="chapter">01 / LOS PEQUEÑOS MOMENTOS</p>
+        <h2 id="storyTitle">Lo bonito<br>de la vida<br>es <em>contigo.</em></h2>
+        <p class="story-message" id="storyMessage">Gabi, si pudiera volver a cada uno de estos momentos, lo haría. Solo por volver a estar ahí, contigo.</p>
+        <button class="text-button" id="letterButton">Tengo algo que decirte <span aria-hidden="true">↗</span></button>
+        <div class="chapter-dots" id="chapterDots" aria-label="Capítulos de nuestra historia"></div>
+      </div>
+
+      <div class="photo-area" id="photoArea">
+        <span class="photo-ornament" aria-hidden="true">✧</span>
+        <div class="photo-frame" id="photoFrame">
+          <div class="photo-stage" id="photoStage" aria-busy="false"><img class="slide active" id="photoA" alt="" draggable="false"><img class="slide" id="photoB" alt="" draggable="false"></div>
+          <div class="frame-caption"><span id="photoDate"></span><span class="frame-heart" aria-hidden="true">♡</span><span id="photoNumber">001</span></div>
+        </div>
+        <p class="photo-note" id="photoNote">un instante nuestro, para siempre.</p>
+        <p id="photoError" class="photo-error" role="status" hidden>No pudimos abrir esta foto. Puedes pasar a la siguiente.</p>
+      </div>
+
+      <div class="gallery-bottom">
+        <div class="slide-meta"><span class="live-dot"></span><span id="playStatus">VIVIENDO LOS RECUERDOS</span></div>
+        <div class="navigation">
+          <button class="round" id="previousButton" aria-label="Foto anterior">←</button>
+          <button class="round play-button" id="playButton" aria-label="Pausar presentación"><span id="playIcon" aria-hidden="true">Ⅱ</span></button>
+          <button class="round" id="nextButton" aria-label="Foto siguiente">→</button>
+        </div>
+        <button class="counter" id="jumpButton" aria-label="Elegir una foto"><span id="currentCount">001</span><span class="counter-separator">/</span><span id="totalCount">137</span></button>
+        <div class="progress-track"><span id="progressFill"></span></div>
+      </div>
+      <p class="keyboard-hint">← → para cambiar de recuerdo <span>·</span> espacio para quedarte un ratito</p>
+    </section>
+  </main>
+
+  <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterTitle">
+    <button class="close-button" data-close="letterDialog" aria-label="Cerrar carta">×</button>
+    <span class="letter-heart" aria-hidden="true">♡</span><p class="eyebrow">LO QUE NINGUNA FOTO ALCANZA A DECIR</p>
+    <h2 id="letterTitle">Mi Gabi,</h2>
+    <div class="letter-body"><p>Estas fotos guardan mucho más que momentos. Guardan tus sonrisas, nuestros abrazos y esa forma tan tuya de hacer que cualquier día se vuelva especial.</p><p>Gracias por ser mi compañera, mi calma y la persona con la que quiero seguir haciendo recuerdos. Me encanta lo que somos, incluso en los días sencillos, cuando no pasa nada extraordinario y, aun así, estar contigo lo cambia todo.</p><p>No sé cuántas fotos nos faltan por tomar, cuántos lugares por conocer o cuántas historias por contar. Lo que sí sé es que quiero vivirlas contigo.</p><p class="letter-ending">Si la vida me deja elegir,<br>yo te vuelvo a elegir a ti.</p></div>
+    <p class="signature">Con todo mi amor, Daniel <span>♡</span></p>
+  </dialog>
+
+  <dialog class="music-dialog" id="musicDialog" aria-labelledby="musicTitle">
+    <button class="close-button" data-close="musicDialog" aria-label="Cerrar reproductor">×</button>
+    <div class="record" aria-hidden="true"><span>♡</span></div>
+    <p class="eyebrow">LA BANDA SONORA DE LO NUESTRO</p><h2 id="musicTitle">Nuestra canción</h2>
+    <p class="track-name">RCP <span>· Thiago</span></p>
+    <p class="music-help" id="musicHelp">Nuestra canción empieza al pulsar «Volver a vivirnos» y acompaña los recuerdos en bucle.</p>
+    <audio id="soundtrack" src="rcp.mp3" loop preload="metadata"></audio>
+    <button class="primary music-play" id="audioPlayButton">Reproducir canción <span>▷</span></button>
+    <label class="file-button" for="audioFile" id="fileLabel" role="button" tabindex="0">Cambiar archivo de la canción <span>＋</span></label>
+    <input type="file" id="audioFile" accept="audio/*,.mp3,.m4a,.wav,.ogg" hidden>
+    <label class="volume-label" id="volumeLabel">Volumen <input type="range" id="volume" min="0" max="1" step="0.01" value="0.5"></label>
+    <p class="music-status" id="musicStatus" role="status"></p>
+  </dialog>
+
+  <dialog class="jump-dialog" id="jumpDialog" aria-labelledby="jumpTitle">
+    <button class="close-button" data-close="jumpDialog" aria-label="Cerrar selector">×</button>
+    <p class="eyebrow">CADA INSTANTE CUENTA</p><h2 id="jumpTitle">Volvamos a ese día.</h2>
+    <form id="jumpForm"><label for="photoIndex">Elige un recuerdo del 1 al 137</label><input id="photoIndex" type="number" min="1" max="137" value="1" required><button class="primary" type="submit">Ir al recuerdo <span>↗</span></button></form>
+  </dialog>
+  <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+</body>
+</html>
